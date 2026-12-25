@@ -18,13 +18,13 @@ Each stage is a GitHub milestone, and the issues under it are the steps.
 
 ## 3. Campaign MVP
 
-- Simple UI: load a lead list, set the script and goal, start a campaign.
-- Queue and dial a batch of calls.
+- Simple UI: load a lead list, set the script and goal, start a campaign. **Done** ([guide](CALL_CENTRE.md))
+- Queue and dial a batch of calls. **Code done**, not yet tried on real calls
 - Log outcome, transcript and booked appointments to a CRM (Notion first).
 
 ## 4. Compliant and scaled
 
-- TPS and CTPS screening before every call.
+- TPS and CTPS screening before every call. The do-not-call list takes pasted results, automatic lookups are still to do
 - Valid caller ID on every number, abandoned-call limits respected.
-- A written view on PECR consent for AI calls.
+- A written view on PECR consent for AI calls. First notes in [research](../research/call-centre-apps.md)
 - Five or more numbers calling in parallel.

@@ -58,9 +58,31 @@ def within_calling_hours(now: datetime | None = None) -> bool:
     return CALLING_HOURS[0] <= local < CALLING_HOURS[1]
 
 
+# Ways people ask not to be called again. This errs on the side of believing them:
+# a wrong match costs one lead, a missed one means calling someone who said no.
+_CONTACT = r"(?:call|calling|ring|ringing|phone|phoning|contact|contacting)"
+_OPT_OUT = re.compile(
+    rf"\b(?:don'?t|do not|stop|quit)\s+(?:\w+\s+){{0,3}}?{_CONTACT}\b"
+    rf"|\bnever\s+(?:ever\s+)?{_CONTACT}\b"
+    r"|\b(?:remove|delete)\s+(?:me|my (?:phone )?(?:number|details|name)|this number)\b"
+    r"|\blose my number\b|\btake (?:me|my (?:phone )?(?:number|details|name)|this number) off\b"
+    r"|\boff (?:your|the|this) (?:list|database|system)\b"
+    r"|\bopt(?:ing|ed)?[\s-]?(?:me\s)?out\b|\bunsubscribe\b|\bdo not call list\b",
+    re.IGNORECASE,
+)
+
+
+def is_opt_out(transcript: list[dict]) -> bool:
+    """True when the person called (not the AI) asked not to be called again."""
+    return any(
+        _OPT_OUT.search(turn["text"].replace("\u2019", "'"))
+        for turn in transcript
+        if turn.get("role") in ("user", "customer")
+    )
+
+
 # Phrases checked in order, strongest first. Only what the other person said counts.
 _OUTCOME_PHRASES = (
-    ("Not interested", ("don't call", "do not call", "stop calling", "remove my number", "take me off")),
     ("Appointment booked", ("see you then", "that works", "book it", "sounds good, put me down", "pencil me in", "yes, book")),
     ("Call back", ("call me back", "call back", "ring me back", "try me later", "another time", "next week")),
     ("Not interested", ("not interested", "no thanks", "no thank you", "we're fine", "we're all set")),
@@ -83,6 +105,8 @@ def classify_outcome(transcript: list[dict], ended_reason: str | None = None) ->
     said = " ".join(t["text"].lower() for t in transcript if t.get("role") in ("user", "customer"))
     if not said.strip():
         return "No answer"
+    if is_opt_out(transcript):
+        return "Not interested"
     for outcome, phrases in _OUTCOME_PHRASES:
         if any(p in said for p in phrases):
             return outcome

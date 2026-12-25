@@ -10,5 +10,5 @@ Thanks for helping out.
 ## Rules
 
 - Never commit API keys, phone numbers, recordings or lead data. Use `.env`, which git ignores.
-- Never place a real call to anyone who has not agreed to it. `engine.outbound` enforces a consent list and UK calling hours; keep those checks in place.
+- Never place a real call to anyone who has not agreed to it. `engine.outbound` and the call centre's `Dialler._claim` enforce consent, do-not-call and UK calling hours; keep those checks in place.
 - Research goes in `research/` with dated sources.

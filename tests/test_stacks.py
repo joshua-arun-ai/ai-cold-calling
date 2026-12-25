@@ -48,6 +48,14 @@ def test_vapi_payload_has_no_phone_number():
     assert not {"phoneNumber", "phoneNumberId", "customer"} & payload.keys()
 
 
+def test_vapi_can_hang_up_and_reports_how_it_went():
+    payload = assistant_payload(load_setup())
+    assert [t["type"] for t in payload["model"]["tools"]] == ["endCall"]
+    assert "endCall" in payload["model"]["messages"][0]["content"]
+    schema = payload["analysisPlan"]["structuredDataPlan"]["schema"]
+    assert set(schema["required"]) <= schema["properties"].keys()
+
+
 def test_vapi_open_weight_needs_model_and_sends_url(monkeypatch):
     monkeypatch.setenv("LLM_PROVIDER", "open_weight")
     monkeypatch.setenv("OPEN_WEIGHT_BASE_URL", "http://model.local/v1")

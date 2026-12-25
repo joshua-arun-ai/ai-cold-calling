@@ -11,8 +11,11 @@ Safety checks, all before anything is sent:
 - the number must be a UK number
 - it must be on CONSENTED_NUMBERS in .env (comma separated), so only people
   who have agreed are ever called
+- it must not be on the do-not-call list shared with the call centre app
 - UK time must be between 8am and 9pm
 - --dial must be given, otherwise nothing leaves this machine
+
+Anyone who asks not to be called again goes on that list when the call ends.
 
 Settings in .env: VAPI_API_KEY, VAPI_PHONE_NUMBER_ID, CONSENTED_NUMBERS, plus
 the usual model and voice keys from .env.example.
@@ -29,9 +32,11 @@ from typing import Callable
 
 from dotenv import load_dotenv
 
+from callcentre.store import Store
 from engine.calls import (
     CallRecord,
     classify_outcome,
+    is_opt_out,
     mask,
     normalise_uk_number,
     within_calling_hours,
@@ -150,6 +155,9 @@ def main(argv: list[str] | None = None) -> None:
     load_dotenv()
 
     to = check_call_allowed(args.to, consented_numbers())
+    store = Store.open()
+    if store.do_not_call(to):
+        raise PermissionError(f"{mask(to)} is on the do-not-call list.")
     setup = load_setup(args.script)
     phone_number_id = os.getenv("VAPI_PHONE_NUMBER_ID", "<VAPI_PHONE_NUMBER_ID>")
     payload = call_payload(assistant_payload(setup), phone_number_id, to)
@@ -165,6 +173,9 @@ def main(argv: list[str] | None = None) -> None:
     call = place_call(payload, require_env("VAPI_API_KEY"))
     record = record_from_vapi(call, setup.script.name, to)
     path = record.save()
+    if is_opt_out(record.transcript):
+        store.add_do_not_call([to], source="asked on a call", note=f"engine.outbound call {record.call_id}")
+        print("They asked not to be called again, so the number is now on the do-not-call list.")
     print(f"Status: {record.status} ({record.ended_reason or 'no reason given'})")
     print(f"Outcome guess: {record.outcome}. Check it against the transcript.")
     print(f"Saved to {path}")

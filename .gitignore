@@ -8,6 +8,7 @@ __pycache__/
 recordings/
 calls/
 leads/
+data/
 *.log
 .DS_Store
 *.egg-info/

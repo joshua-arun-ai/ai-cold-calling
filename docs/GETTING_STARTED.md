@@ -50,6 +50,10 @@ python -m engine.outbound --to 07700900123 --dial    # places the call
 
 The call is blocked unless the number is a UK number on `CONSENTED_NUMBERS` and it is between 8am and 9pm UK time. When the call ends, the transcript, recording link, cost and an outcome guess are saved to `calls/` (ignored by git). Outcomes are one of: No answer, Voicemail, Not interested, Call back, Appointment booked.
 
+A number on the call centre's do-not-call list is refused too, and anyone who asks not to be called again is added to it.
+
+To call a whole list, use the [call centre app](CALL_CENTRE.md).
+
 ## 5. Score a round of test calls
 
 ```bash

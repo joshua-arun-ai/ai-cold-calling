@@ -4,6 +4,7 @@ from datetime import datetime
 
 import pytest
 
+from callcentre.store import Store
 from engine.calls import UK, CallRecord, classify_outcome, mask, normalise_uk_number, within_calling_hours
 from engine.outbound import (
     call_payload,
@@ -186,3 +187,21 @@ def test_dial_needs_phone_number_id(call_env):
 def test_unconsented_number_is_blocked_before_anything_loads(call_env):
     with pytest.raises(PermissionError):
         main(["--to", "07700900999"])
+
+
+def test_do_not_call_list_blocks_a_consented_number(call_env):
+    Store.open().add_do_not_call(["+447700900123"], "TPS check")
+    with pytest.raises(PermissionError, match="do-not-call"):
+        main(["--to", "07700900123"])
+
+
+def test_opt_out_is_saved_after_the_call(call_env, monkeypatch, tmp_path, capsys):
+    ended = {**VAPI_ENDED, "artifact": {"messages": [{"role": "user", "message": "Please don't call me again."}]}}
+    monkeypatch.setenv("VAPI_PHONE_NUMBER_ID", "pn-1")
+    monkeypatch.setenv("VAPI_API_KEY", "test-key")
+    monkeypatch.setattr("engine.outbound.place_call", lambda *a: ended)
+    monkeypatch.setattr(CallRecord, "save", lambda self: tmp_path / "call.json")
+    main(["--to", "07700900123", "--dial"])
+    assert "do-not-call list" in capsys.readouterr().out
+    with pytest.raises(PermissionError, match="do-not-call"):
+        main(["--to", "07700900123"])

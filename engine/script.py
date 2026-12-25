@@ -19,6 +19,9 @@ class CallScript:
     key_points: list[str] = field(default_factory=list)
     objections: dict[str, str] = field(default_factory=dict)
     close: str = ""
+    # Address or freephone number people can use to reach you. The ICO expects
+    # automated marketing calls to give one.
+    contact: str = ""
 
     @classmethod
     def load(cls, name: str) -> "CallScript":
@@ -39,4 +42,11 @@ class CallScript:
             lines.append(f"If they say '{objection}', respond along the lines of: {answer}")
         if self.close:
             lines.append(f"To close: {self.close}")
+        if self.contact:
+            lines.append(f"If they ask how to reach {self.company}, say: {self.contact}")
         return "\n".join(lines)
+
+    def goodbye(self) -> str:
+        """Said word for word just before the AI hangs up."""
+        reach = f" You can reach {self.company} at {self.contact}." if self.contact else ""
+        return f"Thanks for your time.{reach} Goodbye."
