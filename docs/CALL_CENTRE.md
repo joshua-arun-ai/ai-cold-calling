@@ -41,7 +41,7 @@ Real calls go through Vapi and are off until you set these in `.env`:
 | Setting | What it is |
 |---------|------------|
 | `ALLOW_REAL_CALLS=yes` | The main switch |
-| `VAPI_API_KEY`, `VAPI_PHONE_NUMBER_ID` | Your Vapi account and a number that can call out |
+| `VAPI_API_KEY`, `VAPI_PHONE_NUMBER_ID` | Your Vapi account and a number that can call out. To use a mobile you already have, see [OWN_NUMBER.md](OWN_NUMBER.md) |
 | `ELEVENLABS_VOICE_ID` | The voice |
 | `ANTHROPIC_API_KEY`, or another model | See [GETTING_STARTED.md](GETTING_STARTED.md) |
 

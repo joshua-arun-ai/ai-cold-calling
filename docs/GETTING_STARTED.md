@@ -25,7 +25,7 @@ cp .env.example .env
 | `LLM_PROVIDER` and `ANTHROPIC_API_KEY` or `GOOGLE_API_KEY` | The brain | `claude`, `gemini` or `open_weight` |
 | `OPEN_WEIGHT_BASE_URL` | Self-hosted model | Any OpenAI-compatible endpoint |
 | `VAPI_API_KEY` | Vapi stack and outbound calls | Private key from the Vapi dashboard |
-| `VAPI_PHONE_NUMBER_ID` | Outbound calls | A number imported into Vapi. Free Vapi numbers cannot call out |
+| `VAPI_PHONE_NUMBER_ID` | Outbound calls | A number imported into Vapi, or [your own mobile number](OWN_NUMBER.md). Free Vapi numbers cannot call out |
 | `CONSENTED_NUMBERS` | Outbound calls | Comma-separated UK numbers that have agreed to be called |
 | `CALL_SCRIPT` | All stacks | A script name from `engine/scripts/` |
 
