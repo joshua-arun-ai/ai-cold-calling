@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.git
+.github
+.venv
+calls
+recordings
+leads
+tests
+research
+docs
+**/__pycache__
+**/*.pyc
+*.egg-info
+.pytest_cache

@@ -1,0 +1,11 @@
+# Builds the engine image on Google Cloud Build. Used by: python -m engine.cloud deploy
+# _IMAGE is the Artifact Registry address, _EXTRAS is "none" or "pipecat".
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: ["build", "--build-arg", "EXTRAS=${_EXTRAS}", "-t", "${_IMAGE}", "."]
+images:
+  - ${_IMAGE}
+substitutions:
+  _EXTRAS: none
+options:
+  dynamicSubstitutions: true
