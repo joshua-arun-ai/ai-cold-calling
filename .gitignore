@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+recordings/
+calls/
+leads/
+*.log
+.DS_Store
+*.egg-info/
+build/
+dist/
+.pytest_cache/
