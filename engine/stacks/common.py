@@ -35,8 +35,12 @@ def require_env(name: str) -> str:
 
 
 def load_setup(script_name: str | None = None) -> TestSetup:
+    return setup_for(CallScript.load(script_name or os.getenv("CALL_SCRIPT") or DEFAULT_SCRIPT))
+
+
+def setup_for(script: CallScript, system_prompt: str | None = None) -> TestSetup:
+    """Pair a script with the voice, speech and model settings from the environment."""
     settings = Settings.from_env()
-    script = CallScript.load(script_name or os.getenv("CALL_SCRIPT") or DEFAULT_SCRIPT)
     if script.goal.strip() == "TODO":
         raise ValueError(f"Script {script.name!r} is not written yet")
     model = settings.llm_model or DEFAULT_MODELS.get(settings.llm_provider)
@@ -45,7 +49,7 @@ def load_setup(script_name: str | None = None) -> TestSetup:
     stt = STT_OPTIONS[DEFAULT_PAIRING["stt"]]
     return TestSetup(
         script=script,
-        system_prompt=script.system_prompt(),
+        system_prompt=system_prompt or script.system_prompt(),
         llm_provider=settings.llm_provider,
         llm_model=model,
         llm_api_key={

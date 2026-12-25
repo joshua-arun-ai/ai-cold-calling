@@ -25,7 +25,7 @@ cp .env.example .env
 | `LLM_PROVIDER` and `ANTHROPIC_API_KEY` or `GOOGLE_API_KEY` | The brain | `claude`, `gemini` or `open_weight` |
 | `OPEN_WEIGHT_BASE_URL` | Self-hosted model | Any OpenAI-compatible endpoint |
 | `VAPI_API_KEY` | Vapi stack and outbound calls | Private key from the Vapi dashboard |
-| `VAPI_PHONE_NUMBER_ID` | Outbound calls | A number imported into Vapi. Free Vapi numbers cannot call out |
+| `VAPI_PHONE_NUMBER_ID` | Outbound calls | A number imported into Vapi, or [your own mobile number](OWN_NUMBER.md). Free Vapi numbers cannot call out |
 | `CONSENTED_NUMBERS` | Outbound calls | Comma-separated UK numbers that have agreed to be called |
 | `CALL_SCRIPT` | All stacks | A script name from `engine/scripts/` |
 
@@ -49,6 +49,10 @@ python -m engine.outbound --to 07700900123 --dial    # places the call
 ```
 
 The call is blocked unless the number is a UK number on `CONSENTED_NUMBERS` and it is between 8am and 9pm UK time. When the call ends, the transcript, recording link, cost and an outcome guess are saved to `calls/` (ignored by git). Outcomes are one of: No answer, Voicemail, Not interested, Call back, Appointment booked.
+
+A number on the call centre's do-not-call list is refused too, and anyone who asks not to be called again is added to it.
+
+To call a whole list, use the [call centre app](CALL_CENTRE.md).
 
 ## 5. Score a round of test calls
 
