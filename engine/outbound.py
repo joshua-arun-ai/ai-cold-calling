@@ -76,7 +76,7 @@ def _request(method: str, path: str, api_key: str, body: dict | None, opener) ->
         headers={
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
-            "User-Agent": "ai-calls",
+            "User-Agent": "voice-agent-lab",
         },
         method=method,
     )

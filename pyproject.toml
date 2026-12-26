@@ -3,9 +3,9 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ai-calls"
+name = "voice-agent-lab"
 version = "0.1.0"
-description = "Open-source toolkit for AI phone callers with UK numbers and British voices"
+description = "Open-source Python toolkit for building, testing and comparing AI voice agents, with UK numbers and British voices"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"

@@ -3,8 +3,8 @@
 ## 1. Install
 
 ```bash
-git clone https://github.com/joshua-arun-ai/ai-calls.git
-cd ai-calls
+git clone https://github.com/joshua-arun-ai/voice-agent-lab.git
+cd voice-agent-lab
 python -m venv .venv && source .venv/bin/activate   # Python 3.11 or newer
 pip install -e ".[dev,pipecat]"
 pytest

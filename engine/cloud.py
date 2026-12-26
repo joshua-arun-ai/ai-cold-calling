@@ -39,7 +39,7 @@ SECRETS = (
 LLM_KEYS = {"claude": "ANTHROPIC_API_KEY", "gemini": "GOOGLE_API_KEY", "open_weight": "OPEN_WEIGHT_BASE_URL"}
 
 DEFAULT_REGION = "europe-west2"  # London, closest to UK callers
-REPOSITORY = "ai-calls"
+REPOSITORY = "voice-agent-lab"
 OUTBOUND_JOB = "outbound-call"
 PIPECAT_SERVICE = "pipecat-bot"
 MAX_REQUEST_SECONDS = 3600  # Cloud Run's longest request, so a call is never cut off early
@@ -173,7 +173,7 @@ def deploy_commands(project: str, region: str, target: Target, env: dict[str, st
         _join([f"gcloud artifacts repositories create {REPOSITORY}", "--repository-format docker",
                f"--location {region}", f"--project {project}"]),
         _join(["gcloud iam service-accounts create engine-runner",
-               '--display-name "AI Calls engine"', f"--project {project}"]),
+               '--display-name "Voice Agent Lab engine"', f"--project {project}"]),
     ]
     for name in secrets:
         commands.append(_join([f"gcloud secrets add-iam-policy-binding {secret_name(name)}",
