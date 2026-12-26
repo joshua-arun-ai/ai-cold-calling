@@ -10,7 +10,7 @@ from dataclasses import dataclass
 
 # Rough speaking rate: about 150 words a minute, about 6 characters a word.
 CHARS_PER_SPOKEN_MINUTE = 900
-# On a cold call the AI talks for roughly half of the call.
+# On a call the AI talks for roughly half of the call.
 AI_TALK_SHARE = 0.5
 
 

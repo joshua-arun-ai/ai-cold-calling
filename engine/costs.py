@@ -65,7 +65,7 @@ LLM_PRICES: dict[str, LLMPrice] = {
 }
 
 # A voice agent re-sends the system prompt and the conversation so far on every
-# turn. Rough figures for a short cold call: about 4 AI turns a minute, about
+# turn. Rough figures for a short call: about 4 AI turns a minute, about
 # 2,500 input tokens per turn on average (prompt plus history) and 60 output
 # tokens per reply. Change these once we have real call logs.
 TURNS_PER_MINUTE = 4

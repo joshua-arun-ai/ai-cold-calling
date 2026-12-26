@@ -52,7 +52,7 @@ def create_assistant(payload: dict, api_key: str, opener=urllib.request.urlopen)
         headers={
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
-            "User-Agent": "ai-cold-calling",
+            "User-Agent": "ai-calls",
         },
         method="POST",
     )

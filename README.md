@@ -1,12 +1,12 @@
-# AI Cold Calling
+# AI Calls
 
 **An open-source toolkit for building, testing and running AI phone callers with UK numbers and natural British voices.**
 
-[![Tests](https://github.com/joshua-arun-ai/ai-cold-calling/actions/workflows/tests.yml/badge.svg)](https://github.com/joshua-arun-ai/ai-cold-calling/actions/workflows/tests.yml)
+[![Tests](https://github.com/joshua-arun-ai/ai-calls/actions/workflows/tests.yml/badge.svg)](https://github.com/joshua-arun-ai/ai-calls/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-AI Cold Calling lets you write a call script once in YAML and run it on three voice stacks side by side (Pipecat, LiveKit Agents and Vapi), score each test call, compare the real cost per minute, and place a single outbound call with a saved transcript and outcome. Safety checks are built in from the start: consent lists, UK calling hours and dry runs by default.
+AI Calls lets you write a call script once in YAML and run it on three voice stacks side by side (Pipecat, LiveKit Agents and Vapi), score each test call, compare the real cost per minute, and place a single outbound call with a saved transcript and outcome. Safety checks are built in from the start: consent lists, UK calling hours and dry runs by default.
 
 ---
 
@@ -23,8 +23,8 @@ AI Cold Calling lets you write a call script once in YAML and run it on three vo
 ## Quick start
 
 ```bash
-git clone https://github.com/joshua-arun-ai/ai-cold-calling.git
-cd ai-cold-calling
+git clone https://github.com/joshua-arun-ai/ai-calls.git
+cd ai-calls
 python -m venv .venv && source .venv/bin/activate   # Python 3.11+
 pip install -e ".[dev,pipecat]"
 pytest
